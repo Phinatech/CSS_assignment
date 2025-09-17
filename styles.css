@@ -1,0 +1,111 @@
+:root{
+  --bg: #f7f7fb;
+  --card: #f0f0f0;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --primary: #4f46e5;
+  --border: #e5e7eb;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--ink);
+  background: linear-gradient(180deg, #cdd6fa 0%, var(--bg) 90%);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-areas:
+    "avatar intro"
+    "hobbies aspirations";
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.avatar { grid-area: avatar; }
+.intro  { grid-area: intro; }
+
+.avatar {
+  display: grid;
+  place-items: center;
+}
+
+.portrait {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 6px solid #eef2ff;
+  background: radial-gradient(circle at 30% 30%, #c7d2fe, #a5b4fc 60%, #93c5fd);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: 800;
+  font-size: clamp(28px, 6vw, 48px);
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.18);
+}
+
+.intro h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.intro p { color: var(--muted); line-height: 1.6; }
+
+.hobbies { grid-area: hobbies; }
+.aspirations { grid-area: aspirations; }
+
+.section-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+ul.feature-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* Responsive: stack sections on small screens */
+@media (max-width: 720px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "avatar"
+      "intro"
+      "hobbies"
+      "aspirations";
+  }
+  .avatar { justify-items: center; }
+}
